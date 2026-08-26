@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Servidor Web: Apache, Nginx y conceptos fundamentales</title>
+    <!-- Tipografías Poppins y Roboto especificadas en la guía -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Barra de degradado al principio de toda la página */
+        body::before {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #0077cc 0%, #2ecc71 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        body {
+            font-family: 'Roboto', 'Open Sans', sans-serif;
+            background-color: #f5f5f5;
+            color: #333333;
+            margin: 0;
+            padding: 30px 0 20px 0;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Encabezado con degradado azul #0077cc y verde #2ecc71 */
+        header {
+            background: linear-gradient(135deg, #0077cc 0%, #2ecc71 100%);
+            color: #ffffff;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        /* Contenedor del ícono del tema */
+        .theme-icon-box {
+            background-color: rgba(255, 255, 255, 0.2);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .theme-icon {
+            width: 40px;
+            height: 40px;
+            fill: #ffffff;
+        }
+
+        header h1 {
+            font-family: 'Poppins', 'Roboto', sans-serif;
+            margin: 0 0 10px 0;
+            font-size: 2em;
+            color: #ffffff;
+        }
+
+        header p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+
+        /* Secciones en tarjetas blancas #ffffff */
+        section {
+            background-color: #ffffff;
+            padding: 30px 35px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 5px solid #0077cc;
+        }
+
+        section:nth-of-type(even) {
+            border-left: 5px solid #2ecc71;
+        }
+
+        h2 {
+            font-family: 'Poppins', 'Roboto', sans-serif;
+            color: #0077cc;
+            border-bottom: 2px solid #2ecc71;
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-family: 'Poppins', 'Roboto', sans-serif;
+            color: #2ecc71;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 18px;
+        }
+
+        .img-box {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+        }
+
+        .caption {
+            font-size: 0.9em;
+            color: #666666;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background-color: #ffffff;
+        }
+
+        th {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0077cc;
+            color: #ffffff;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border: 1px solid #dddddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #eafaf1;
+        }
+
+        footer {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9em;
+            color: #333333;
+            margin-top: 35px;
+            border-radius: 8px;
+            border-top: 3px solid #0077cc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Encabezado con Ícono Representativo del Tema (Servidor Web) -->
+        <header>
+            <div class="theme-icon-box">
+                <svg class="theme-icon" viewBox="0 0 24 24">
+                    <path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM6 4h2v1H6V4zm0 8h2v1H6v-1zm0 8h2v1H6v-1z"/>
+                </svg>
+            </div>
+            <h1>Servidor Web: Apache, Nginx y conceptos fundamentales</h1>
+            <p><strong>Estudiante:</strong> Jesus Orozco </p>
+            <p><strong>Asignatura:</strong> Producción Multimedial</p>
+        </header>
+
+        <!-- Sección 1: Presentación -->
+        <section id="presentacion">
+            <h2>1. Presentación del Tema</h2>
+            <p>En el ámbito de la tecnología moderna y la producción multimedial, el servidor web constituye la columna vertebral infaltable que permite publicar, gestionar y distribuir sitios o aplicaciones interactivas a través de Internet. Sin esta infraestructura fundamental, las interfaces digitales no podrían ser vistas por los usuarios globales.</p>
+            <p>En este trabajo detallado se analiza a fondo el funcionamiento interno de los servidores web, haciendo un enfoque comparativo en dos de las tecnologías de software más influyentes e importantes de la industria tecnológica actual: Apache HTTP Server y Nginx.</p>
+            
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Servidores Web y Rack de datos">
+                <div class="caption">Figura 1: Infraestructura física de centros de datos y arquitectura cliente-servidor en la web.</div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Introducción -->
+        <section id="introduccion">
+            <h2>2. Introducción: ¿Por qué es importante?</h2>
+            <p>Cada vez que ingresamos una dirección URL en nuestro navegador web, se desencadena un proceso inmediato de comunicación remota. El servidor web es la aplicación especializada encargada de escuchar estas solicitudes entrantes, procesar las peticiones del navegador cliente y responder entregando los recursos correspondientes, tales como archivos HTML, hojas de estilo CSS, scripts ejecutables e imágenes multimediales.</p>
+            
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Conexión digital y peticiones cliente servidor">
+                <div class="caption">Figura 2: Transferencia de datos y solicitudes HTTP entre usuario y servidor web.</div>
+            </div>
+
+            <p>Para los desarrolladores multimediales, comprender esta infraestructura no es solo un requerimiento opcional, sino una competencia clave. Un proyecto digital no solo requiere interfaces visuales atractivas e intuitivas, sino también garantizar que dichos contenidos se entreguen con altísima velocidad, estabilidad continua y protocolos de seguridad robustos a miles de usuarios simultáneos.</p>
+            <p>Los servidores web operan mediante puertos estandarizados en la red: principalmente el puerto 80 para el tráfico de navegación HTTP convencional y el puerto 443 para comunicaciones cifradas bajo el protocolo seguro HTTPS. Además, tienen la función crítica de administrar tanto el contenido estático que no cambia como la lógica de procesamiento para contenido dinámico.</p>
+        </section>
+
+        <!-- Sección 3: Desarrollo / Contenido -->
+        <section id="desarrollo">
+            <h2>3. Desarrollo y Conceptos Clave</h2>
+            <p>Para comprender la operativa de la web moderna, resulta indispensable profundizar en los componentes técnicos y arquitecturas que hacen posible la comunicación en red:</p>
+
+            <h3>Conceptos Clave del Desarrollo de Servidores:</h3>
+            <ul>
+                <li><strong>Protocolo HTTP / HTTPS:</strong> Conjunto de reglas formales que rigen la transmisión de datos cifrados y no cifrados entre el cliente y el servidor.</li>
+                <li><strong>Peticiones Cliente-Servidor:</strong> Modelo de arquitectura donde el usuario (cliente) solicita archivos y el servidor procesa y devuelve una respuesta con código de estado HTTP.</li>
+                <li><strong>Directivas de Configuración:</strong> Archivos de parámetros que definen el comportamiento operativo del servidor, rutas absolutas, reglas de acceso y restricciones de seguridad.</li>
+                <li><strong>Módulos y Extensiones:</strong> Arquitecturas modulares que permiten extender las capacidades nativas del servidor para ejecutar scripts dinámicos (PHP, Python) o comprimir archivos sobre la marcha.</li>
+            </ul>
+
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80" alt="Conexiones de red y servidores">
+                <div class="caption">Figura 3: Componentes de red, switches y flujo de datos en el procesamiento de peticiones HTTP.</div>
+            </div>
+
+            <h3>Comparativa: Ventajas y Desventajas entre Apache y Nginx</h3>
+            <p>A continuación se presenta una tabla comparativa sobre las fortalezas y limitaciones técnicas de cada servidor web principal:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Servidor Web</th>
+                        <th>Ventajas Principales</th>
+                        <th>Desventajas Destacadas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Apache HTTP Server</strong></td>
+                        <td>• Altísima flexibilidad mediante archivos de configuración local .htaccess.<br>• Extenso ecosistema de módulos y máxima compatibilidad histórica.</td>
+                        <td>• Mayor consumo de recursos de memoria RAM ante picos masivos de tráfico.<br>• Modelo de procesamiento basado en hilos y procesos independientes.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nginx</strong></td>
+                        <td>• Rendimiento excepcional y velocidad superior para entregar contenido estático.<br>• Arquitectura asíncrona orientada a eventos extremadamente ligera.</td>
+                        <td>• Configuración centralizada que no permite modificaciones locales por carpeta.<br>• Menor flexibilidad rápida para entornos compartidos multisitio.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Sección 4: Ejemplos / Casos Prácticos -->
+        <section id="ejemplos">
+            <h2>4. Ejemplos y Casos Prácticos</h2>
+            <p>La selección entre implementar Apache o Nginx dentro de una infraestructura digital depende del tipo de proyecto multimedial y del volumen de tráfico esperado. Algunos casos prácticos y reales de la industria incluyen:</p>
+
+            <ol>
+                <li><strong>Sitios web en WordPress y CMS (Uso recomendado de Apache):</strong> Ideal para gestores de contenido donde administradores o usuarios requieren reescritura de enlaces (URLs amigables) y ajustes de seguridad por directorio mediante archivos .htaccess de forma transparente.</li>
+                <li><strong>Plataformas de Alto Tráfico y Streaming (Uso de Nginx):</strong> Excelente opción para aplicaciones con miles de usuarios concurrentes que consumen archivos estáticos, imágenes pesadas o video, gracias a su bajo consumo de RAM y arquitectura asíncrona.</li>
+                <li><strong>Arquitectura Híbrida de Producción:</strong> Una de las soluciones más populares en empresas multimediales, donde Nginx actúa como un proxy inverso al frente filtrando peticiones estáticas a gran velocidad y delegando las peticiones dinámicas complejas a un servidor Apache en segundo plano.</li>
+            </ol>
+
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80" alt="Código de desarrollo web y servidores">
+                <div class="caption">Figura 4: Entorno de programación e interacción de software de servidor web en producción.</div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Conclusiones -->
+        <section id="conclusiones">
+            <h2>5. Conclusiones e Importancia en la Industria</h2>
+            <p>En conclusión, tanto Apache HTTP Server como Nginx representan pilares indispensables e insustituibles dentro del desarrollo web moderno. Mientras que Apache sobresale por su notable versatilidad, madurez y facilidad para adaptarse a múltiples configuraciones locales, Nginx destaca indiscutiblemente por su rendimiento óptimo y capacidad de respuesta ante elevadas cargas de peticiones concurrentes.</p>
+
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=80" alt="Desarrollador trabajando en servidor web">
+                <div class="caption">Figura 5: Optimización e implementación de soluciones multimediales en servidores de producción.</div>
+            </div>
+
+            <p>Comprender estas diferencias y dominar estos conceptos proporciona a los creadores multimediales las bases técnicas necesarias para tomar decisiones informadas sobre la infraestructura digital, optimizando tanto los costos de servidor como la experiencia de usuario final en el mercado actual.</p>
+        </section>
+
+        <!-- Pie de Página (Footer con Leyenda obligatoria) -->
+        <footer>
+            <p>Derechos reservados &copy; 2026 | Jesus Orozco | Institución Universitaria de Barranquilla IUB </p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
